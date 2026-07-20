@@ -5,9 +5,6 @@ Aplikasi WebGIS yang dirancang untuk melakukan visualisasi data spasial wilayah 
 ## Tampilan Aplikasi
 ![Dashboard GeoGIS Indonesia](./public/WEBGIS.png)
 
-## Link Demo Aplikasi
-*   **URL:** 
-
 ## Dataset yang Digunakan
 Proyek ini mengandalkan dataset batas wilayah administratif resmi Indonesia yang telah dikonversi ke dalam format spasial PostgreSQL.
 *   **Struktur Tabel (`wilayah_indonesia`):**
@@ -15,6 +12,8 @@ Proyek ini mengandalkan dataset batas wilayah administratif resmi Indonesia yang
     *   `nama` (varchar/text): Nama resmi wilayah administratif.
     *   `tingkat` (varchar/text): Tingkatan wilayah (`provinsi`, `kabupaten`, `kecamatan`, `kelurahan`).
     *   `parent_id` (varchar/text): ID relasi *self-referencing* ke tingkat di atasnya untuk mendukung *cascading drop-down*.
+    *   `longitude` (double precision): Titik koordinat bujur pusat wilayah.
+    *   `latitude` (double precision): Titik koordinat lintang pusat wilayah.
     *   `geom` (geometry/geography): Data spasial poligon batas wilayah resmi (berbasis PostGIS).
 
 ## Tech Stack
