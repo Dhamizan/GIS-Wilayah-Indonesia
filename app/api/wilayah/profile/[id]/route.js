@@ -22,7 +22,7 @@ export async function GET(request, { params }) {
         tingkat,
         ST_Area(geom::geography) / 1000000 AS luas_km2,
         ST_AsGeoJSON(geom) AS geojson,
-        ST_AsGeoJSON(ST_Centroid(geom)) AS centroid -- Tambahkan hitung centroid di sini
+        ST_AsGeoJSON(ST_Centroid(geom)) AS centroid
       FROM wilayah_indonesia 
       WHERE id = $1;
     `;
@@ -39,7 +39,7 @@ export async function GET(request, { params }) {
       tingkat: data.tingkat,
       luas_km2: parseFloat(data.luas_km2).toFixed(2),
       geojsonData: JSON.parse(data.geojson),
-      centroidData: JSON.parse(data.centroid) // Kirim data centroid ke frontend
+      centroidData: JSON.parse(data.centroid)
     });
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
